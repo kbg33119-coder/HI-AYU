@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>와이어프레임 프로토타입</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--g:#06C755;--gd:#05A847;--gl:#E8F8EE;--ink:#1F2328;--mu:#6B7280;--ln:#E5E7EB;--bg:#EEF3F0;--w:#fff;--wr:#FEF3C7;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 'Noto Sans KR',system-ui,sans-serif;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1000px;margin:0 auto 12px}
+.logo{color:var(--g);font-weight:700;font-size:24px;letter-spacing:-.5px}.logo.big{font-size:54px}.fam{position:relative;width:100%;max-width:330px;margin:0 auto}.fam svg{display:block;width:100%}.fam .logo{position:absolute;left:0;right:0;bottom:4%;text-align:center;paint-order:stroke fill;-webkit-text-stroke:8px #fff}
+.top .sp{flex:1}
+.nav{display:flex;gap:6px;flex-wrap:wrap;max-width:1000px;margin:0 auto 12px}
+.nav button{padding:6px 12px;border-radius:99px;background:var(--w);border:1px solid var(--ln);font-size:13px}
+.nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.phone{width:min(390px,100%);height:760px;background:var(--w);border-radius:34px;border:8px solid #22272B;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.sb{display:flex;justify-content:space-between;padding:8px 22px 2px;font-size:12px;font-weight:700}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--ln);min-height:44px;font-weight:700}
+.hd .b{font-size:20px;width:28px}
+.bd{flex:1;overflow:auto;padding:16px}
+.bd.c{display:flex;flex-direction:column;justify-content:center;padding-bottom:48px}
+.tabs{display:flex;border-top:1px solid var(--ln)}
+.tabs button{flex:1;padding:10px 0;font-size:12px;color:var(--mu)}
+.tabs button.on{color:var(--g);font-weight:700}
+.cta{padding:10px 16px;border-top:1px solid var(--ln)}
+.btn{display:block;width:100%;padding:13px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-align:center;margin-top:8px}
+.btn:hover{background:var(--gd)}.btn.o{background:var(--w);color:var(--gd);border:1px solid var(--g)}.btn.off{background:var(--ln);color:var(--mu)}
+.line{background:#06C755;display:flex;align-items:center;gap:10px;justify-content:center}
+.card{border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:12px;cursor:pointer;text-align:left;width:100%}
+.av{width:48px;height:48px;border-radius:50%;background:var(--gl);color:var(--gd);display:grid;place-items:center;font-weight:700;flex:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chip{padding:5px 11px;border-radius:99px;border:1px solid var(--ln);font-size:13px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.tag{font-size:11px;background:var(--gl);color:var(--gd);padding:1px 7px;border-radius:6px}
+.mu{color:var(--mu);font-size:12px}
+h3{margin:14px 0 4px;font-size:14px}
+.in{width:100%;padding:10px;border:1px solid var(--ln);border-radius:10px;font:inherit}
+.bub{max-width:82%;padding:9px 12px;border-radius:14px;margin:6px 0;background:#F3F4F6}.bub.m{background:var(--gl);margin-left:auto}
+.rep{background:#fff;border:1px solid var(--g);border-radius:14px;padding:12px;margin:8px 0}
+.rep div{display:flex;justify-content:space-between;padding:2px 0}
+.lk{background:#F3F4F6;border-radius:8px;padding:8px;text-align:center;color:var(--mu);margin-top:6px;cursor:pointer}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--ln)}
+.toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);background:#22272B;color:#fff;padding:8px 14px;border-radius:99px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
+.toast.s{opacity:1}
+.web{width:min(980px,100%);border:1px solid var(--ln);border-radius:12px;background:var(--w);overflow:auto;position:relative}
+.wi{display:grid;grid-template-columns:170px 1fr;min-width:780px;min-height:620px}
+.side{background:var(--gl);padding:14px}.side div{padding:7px 10px;border-radius:8px}.side .on{background:var(--g);color:#fff}
+.side .logo{display:block;margin-bottom:10px}
+.main{padding:18px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.kp div{border:1px solid var(--ln);border-radius:12px;padding:10px}.kp b{font-size:22px;display:block}
+table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid var(--ln);text-align:left;font-size:13px}
+.wr{background:var(--wr);color:#92400E;padding:1px 8px;border-radius:6px}
+.note{width:min(300px,100%);background:var(--w);border-radius:14px;padding:14px;font-size:13px}
+.note li{margin:4px 0}
+</style>
+<div class="top"><span class="logo">Hi-Ayu</span><b>앱 시연 프로토타입</b><span class="sp"></span><button class="chip" data-a="reset">처음부터</button></div>
+<div class="nav" id="nav"></div>
+<div class="wrap"><div id="dev"></div><div class="note" id="note"></div></div>
+<script>
+const C=[['쑤다','수쿰윗 케어','0.8km','6년 · 치매 돌봄','4.9',41,250],['빠리야','수쿰윗 케어','1.5km','9년 · 와상 환자','4.8',63,280],['안차나','사톤 홈케어','2.4km','3년 · 재활 보조','4.7',18,220],['위라','사톤 홈케어','3.1km','5년 · 야간 돌봄','4.6',27,260]];
+const NAV=[['01','시작'],['02','가족 로그인'],['02-1','동의'],['04','리스트'],['05','상세'],['08','예약 요청'],['09','채팅'],['07','리포트 수신'],['12','프리미엄'],['03','요양사 로그인'],['10','이동 안내'],['06','리포트 작성'],['11','업체 대시보드']];
+const NOTE={'01':'가족 / 요양사 / 업체 관리자로 진입. "매칭"이 아니라 "예약" 서비스.','02':'LINE 로그인이 기본, 휴대폰 인증은 보조. 이메일은 받지 않음.','02-1':'건강·투약·사진은 개인정보보호법(PDPA) 민감정보라 별도 동의. 요양사는 위치 정보 동의 추가.','04':'동네 기준 탐색. 소속 업체와 허가 업체 표시.','05':'요금은 업체에 직접 결제. 앱은 예약 요청만 전달.','08':'확정·계약·요금 청구는 업체가 함. 앱에서 요양비 결제 없음.','09':'채팅 수신은 업체. 고객센터는 앱 이용 문의·신고·분쟁만.','07':'기본 리포트는 무료, 사진·전체 기록·월간 추이는 프리미엄.','12':'월 199바트. 앱에서 결제되는 것은 구독료뿐.','03':'업체 초대 코드로 소속 확인. LINE 또는 휴대폰.','10':'이동 안내(협의 필요): 이동시간·출발 알림·도착 체크인. 셔틀 직접 운행 없음.','06':'근무 종료 시 가족 채팅방에 자동 게시. 사진은 동의한 경우만.','11':'예약 확정 시 가족 채팅방에 안내, 요양사 앱에 근무 배정. 요금은 업체가 직접 청구.'};
+let S,T;const rs=()=>S={s:'01',cg:0,sort:0,date:'11/30 월',time:'13:00',unit:4,care:['식사 보조','투약 확인'],ck:{},sent:0,conf:0,pub:0,sub:0,dep:0,chk:0,code:0,web:'d',rol:'f'};rs();
+const $=(q)=>document.querySelector(q);
+const ic={b:'‹',s:'⌕',n:'🔔'};
+const ph=(t,b,o={})=>`<div class="phone"><div class="sb"><span>9:41</span><span>LTE ▮</span></div>${o.nh?'':`<div class="hd"><button class="b" data-a="go" data-v="${o.back||'01'}">${o.nb?'':'‹'}</button><span>${t}</span><span style="width:28px;text-align:right">${o.r||''}</span></div>`}<div class="bd${o.c?' c':''}">${b}</div>${o.cta||''}${o.tab?tabs(o.tab):''}<div class="toast" id="ts"></div></div>`;
+const tabs=(k)=>{const L=k=='f'?[['홈','04'],['채팅','09'],['예약','08'],['내 정보','12']]:[['홈','10'],['일정','10'],['리포트','06'],['내 정보','10']];return `<div class="tabs">${L.map((x,i)=>`<button class="${(k=='f'?['04','09','08','12']:['10','10','06','10'])[i]==S.s&&!(k=='c'&&i==1)?'on':''}" data-a="go" data-v="${x[1]}">${x[0]}</button>`).join('')}</div>`};
+const lineBtn=(v)=>`<button class="btn line" data-a="go" data-v="${v}"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.2 4.6 6.7-.2.7-.7 2.4-.8 2.8 0 0-.1.3.2.4.2.1.4 0 .4 0 .6-.1 3.4-2.2 4.1-2.7.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>LINE으로 시작하기</button>`;
+const ch=(k,arr,cur)=>`<div class="chips">${arr.map(v=>`<button class="chip ${v==cur?'on':''}" data-a="set" data-k="${k}" data-v="${v}">${v}${k=='unit'?'시간':''}</button>`).join('')}</div>`;
+const cg=()=>C[S.cg];
+const R={
+'01':()=>ph('',`<div style="text-align:center"><div class="fam"><svg viewBox="0 0 340 200" role="img" aria-label="웃고 있는 세 세대 가족" xmlns="http://www.w3.org/2000/svg"><rect x="20.0" y="92" width="44" height="108" rx="22" fill="#A8E6C3"/><circle cx="42" cy="70" r="17" fill="#D3F4E0"/><path d="M25 66a17 17 0 0 1 34 0z" fill="#06C755" opacity=".55"/><circle cx="42" cy="50" r="7" fill="#06C755" opacity=".55"/><circle cx="36.3" cy="70" r="1.7" fill="#1F2328"/><circle cx="47.7" cy="70" r="1.7" fill="#1F2328"/><path d="M36.3 76.5q5.7 7.1 11.3 0" stroke="#1F2328" stroke-width="1.5" fill="none" stroke-linecap="round"/><rect x="82.0" y="78" width="52" height="122" rx="24" fill="#5CCB8C"/><circle cx="108" cy="55" r="18" fill="#D3F4E0"/><path d="M90 52a18 18 0 0 1 36 0z" fill="#05A847"/><circle cx="102.0" cy="55" r="1.7" fill="#1F2328"/><circle cx="114.0" cy="55" r="1.7" fill="#1F2328"/><path d="M102.0 61.9q6.0 7.5 12.0 0" stroke="#1F2328" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M172 78c-18 0-30 40-34 122h68c-4-82-16-122-34-122z" fill="#8EDDB0"/><circle cx="172" cy="58" r="17" fill="#D3F4E0"/><path d="M155 58a17 17 0 0 1 34 0v22h-6V62h-22v18h-6z" fill="#05A847"/><circle cx="166.3" cy="58" r="1.7" fill="#1F2328"/><circle cx="177.7" cy="58" r="1.7" fill="#1F2328"/><path d="M166.3 64.5q5.7 7.1 11.3 0" stroke="#1F2328" stroke-width="1.5" fill="none" stroke-linecap="round"/><rect x="215.0" y="122" width="34" height="78" rx="16" fill="#06C755"/><circle cx="232" cy="104" r="14" fill="#D3F4E0"/><path d="M218 101a14 14 0 0 1 28 0z" fill="#05A847"/><circle cx="227.3" cy="104" r="1.7" fill="#1F2328"/><circle cx="236.7" cy="104" r="1.7" fill="#1F2328"/><path d="M227.3 109.4q4.7 5.8 9.3 0" stroke="#1F2328" stroke-width="1.5" fill="none" stroke-linecap="round"/><rect x="273.0" y="92" width="46" height="108" rx="22" fill="#A8E6C3"/><circle cx="296" cy="70" r="17" fill="#D3F4E0"/><path d="M279 64a17 17 0 0 1 34 0c-6-5-28-5-34 0z" fill="#E8F8EE"/><circle cx="290.3" cy="70" r="1.7" fill="#1F2328"/><circle cx="301.7" cy="70" r="1.7" fill="#1F2328"/><path d="M290.3 76.5q5.7 7.1 11.3 0" stroke="#1F2328" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M318 120v80" stroke="#05A847" stroke-width="4" stroke-linecap="round"/><path d="M232 80c-9-9-14-14-9-18 3-3 7-1 9 2 2-3 6-5 9-2 5 4 0 9-9 18z" fill="#06C755"/></svg><div class="logo big">Hi-Ayu</div></div><p style="margin:24px 0;font-weight:500">우리 동네 재가요양업체 요양사를<br>가족이 직접 보고 예약하는 돌봄 서비스</p></div><button class="btn" data-a="go" data-v="02">가족으로 시작하기</button><button class="btn o" data-a="go" data-v="03">요양사로 시작하기</button><p style="text-align:center"><button class="mu" data-a="go" data-v="11">업체 관리자 · 관리자 페이지</button></p>`,{nh:1,c:1}),
+'02':()=>ph('가족 회원',`<h2 style="margin:10px 0">로그인</h2>${lineBtn('02-1')}<p class="mu" style="text-align:center">LINE 계정의 이름·프로필 사진만 사용합니다</p><p class="mu" style="text-align:center;margin:18px 0 8px">또는 휴대폰 번호로 로그인</p><input class="in" value="+66 81 234 5678" aria-label="휴대폰 번호"><button class="btn o" data-a="code">인증번호 요청</button>${S.code?'<input class="in" style="margin-top:8px" value="123456" aria-label="인증번호"><button class="btn" data-a="go" data-v="02-1">인증 및 시작</button>':''}`,{back:'01'}),
+'02-1':()=>{const L=[['terms','[필수] 서비스 이용 약관'],['priv','[필수] 개인정보 수집·이용'],['health','[별도] 건강·투약 기록 및 사진'],['share','[별도] 업체·가족 간 리포트 공유'],...(S.rol=='c'?[['loc','[별도] 근무 중 위치 정보']]:[]),['push','[선택] 알림 수신']];const all=L.every(x=>S.ck[x[0]]);const ok=S.ck.terms&&S.ck.priv;return ph('서비스 이용 동의',`<p>돌봄 기록에는 건강 정보가 포함됩니다.</p><label class="row"><span><input type="checkbox" data-a="ck" data-v="all" ${all?'checked':''}> <b>전체 동의</b></span></label>${L.map(x=>`<label class="row"><span><input type="checkbox" data-a="ck" data-v="${x[0]}" ${S.ck[x[0]]?'checked':''}> ${x[1]}</span><span class="mu">보기</span></label>`).join('')}<p class="mu">공유 범위: 소속 업체, 초대한 가족<br>보관 기간: 이용 종료 후 [ ]년<br>데이터 저장: 태국 내 서버</p><p class="mu">시연: <button class="chip ${S.rol=='f'?'on':''}" data-a="rol" data-v="f">가족</button> <button class="chip ${S.rol=='c'?'on':''}" data-a="rol" data-v="c">요양사</button></p><button class="btn ${ok?'':'off'}" data-a="${ok?'go':'tt'}" data-v="${S.rol=='f'?'04':'10'}">동의하고 시작하기</button>`,{back:S.rol=='f'?'02':'03'})},
+'04':()=>{const o=C.map((c,i)=>i).sort((a,b)=>S.sort==1?C[b][4]-C[a][4]:S.sort==2?parseFloat(C[a][2])-parseFloat(C[b][2]):a-b);return ph('',`<div class="chips">${['추천순','별점순','거리순'].map((x,i)=>`<button class="chip ${S.sort==i?'on':''}" data-a="sort" data-v="${i}">${x}</button>`).join('')}</div>${o.map(i=>{const c=C[i];return `<button class="card" data-a="pick" data-v="${i}"><div class="av">${c[0][0]}</div><div><b>${c[0]}</b> <span class="tag">허가 업체</span><div class="mu">${c[1]} · ${c[2]}</div><div>${c[3]}</div><div>★ ${c[4]} (후기 ${c[5]}) · ${c[6]}바트/시간</div></div></button>`}).join('')}`,{nb:1,t:'',r:'⌕ 🔔',tab:'f'}).replace('<span></span>','<span>수쿰윗 ▾</span>')},
+'05':()=>{const c=cg();return ph('요양사 상세',`<div style="display:flex;gap:12px;align-items:center"><div class="av" style="width:64px;height:64px;font-size:22px">${c[0][0]}</div><div><b style="font-size:17px">${c[0]}</b><div class="mu">${c[1]} 소속 · ${c[2]} · 허가 업체</div></div></div><div class="kp" style="grid-template-columns:repeat(3,1fr)"><div>경력<b>${c[3].split('년')[0]}년</b></div><div>별점<b>${c[4]}</b></div><div>후기<b>${c[5]}</b></div></div><h3>전문 분야</h3><div class="chips"><span class="chip">${c[3].split(' · ')[1]}</span><span class="chip">식사·투약 보조</span><span class="chip">태국어·영어</span></div><h3>근무 가능 단위</h3><div class="chips"><span class="chip">2시간</span><span class="chip">4시간</span><span class="chip">평일 오전</span></div><h3>검증 내역</h3><div>✓ 요양보호 420시간 과정 이수<br>✓ 업체 신원 확인 완료</div>`,{back:'04',cta:`<div class="cta"><b>${c[6]}바트/시간</b> <span class="mu">업체 기준 요금 · 업체에 직접 결제</span><button class="btn" style="margin-top:4px" data-a="go" data-v="08">업체에 예약 요청</button></div>`})},
+'08':()=>{if(S.sent)return ph('예약 요청',`<div style="text-align:center;padding-top:80px"><div style="font-size:44px">✅</div><h3>요청이 전달되었습니다</h3><p class="mu">${cg()[1]}이 확인 후 채팅으로 안내합니다.<br>${S.date} ${S.time} · ${S.unit}시간</p><button class="btn" data-a="go" data-v="09">채팅으로 이동</button></div>`,{back:'05'});return ph('예약 요청',`<p><b>${cg()[0]}</b> · ${cg()[1]} 소속</p><h3>날짜</h3>${ch('date',['11/27 금','11/30 월','12/1 화','12/2 수'],S.date)}<h3>근무 단위</h3>${ch('unit',[2,4],S.unit)}<h3>시작 시간</h3>${ch('time',['09:00','11:00','13:00','15:00'],S.time)}<h3>돌봄 장소</h3><input class="in" value="수쿰윗 소이 24, 방콕" aria-label="돌봄 장소"><h3>필요한 돌봄</h3><div class="chips">${['식사 보조','투약 확인','목욕·위생','산책·동행','치매 돌봄'].map(x=>`<button class="chip ${S.care.includes(x)?'on':''}" data-a="care" data-v="${x}">${x}</button>`).join('')}</div><textarea class="in" rows="2" placeholder="어르신 상태 및 주의사항"></textarea><p class="mu">확정과 요금 안내는 업체가 채팅으로 합니다. 앱에서 요양비를 결제하지 않습니다.</p>`,{back:'05',cta:`<div class="cta"><button class="btn" data-a="send">요청 전송</button></div>`})},
+'09':()=>ph('채팅',`<button class="card" data-a="go" data-v="07"><div class="av">수</div><div><b>수쿰윗 케어</b><div class="mu">${S.conf?'예약이 확정되었습니다':S.pub?'새 돌봄 리포트 도착':'돌봄 리포트 도착'}</div></div></button><button class="card" data-a="tt"><div class="av">사</div><div><b>사톤 홈케어</b><div class="mu">안녕하세요, 문의 감사합니다</div></div></button><button class="card" data-a="tt"><div class="av">고</div><div><b>Hi-Ayu 고객센터</b><div class="mu">앱 이용 문의 · 신고 · 분쟁 접수</div></div></button>`,{nb:1,tab:'f'}),
+'07':()=>{const rep=(n)=>`<div class="rep"><b>오늘의 돌봄 리포트</b> <span class="mu">${n}</span><div><span>컨디션</span><b>좋음</b></div><div><span>식사 · 투약</span><b>절반 · 완료</b></div><div><span>오늘 한 일</span><b>식사 보조 · 투약 · 산책</b></div><div><span>특이사항</span><b>[요양사 메모]</b></div>${S.sub?'<div style="gap:6px;margin-top:6px"><span class="av" style="width:100%;border-radius:8px;height:50px">사진 1</span><span class="av" style="width:100%;border-radius:8px;height:50px">사진 2</span></div><div class="mu">월간 추이 ▂▄▅▇</div>':'<div class="lk" data-a="go" data-v="12">🔒 사진 2장 · 전체 기록 · 월간 추이 (프리미엄)</div>'}<div class="mu" style="margin-top:6px">다음 방문: 12/1 13:00 · 일정 변경은 이 채팅으로 요청</div></div>`;return ph('수쿰윗 케어',`<div class="bub">예약이 확정되었습니다. 11/28 09:00 · 4시간</div>${rep('11/28 17:05')}${S.conf?`<div class="bub">${S.date} ${S.time} · ${S.unit}시간 예약이 확정되었습니다. 요금은 업체에서 안내드립니다.</div>`:''}${S.pub?rep('방금 게시됨'):''}<div class="bub m">감사합니다</div><button class="chip" data-a="tt">후기 작성</button>`,{back:'09',cta:`<div class="cta"><input class="in" placeholder="메시지 입력" aria-label="메시지"></div>`})},
+'12':()=>ph('가족 프리미엄',`<p>부모님 돌봄 기록을 가족 모두가 함께 봅니다.</p><table><tr><th>기능</th><th>무료</th><th>프리미엄</th></tr>${[['기본 리포트','○','○'],['사진 리포트','-','○'],['전체 기록 보관','최근 7일','○'],['월간 건강 추이','-','○'],['형제·가족 초대','1명','○'],['비용 분담 기록','-','○']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table><h2 style="margin:14px 0 0">월 199바트 <span class="mu">부가세 포함</span></h2><button class="btn ${S.sub?'off':''}" data-a="subs">${S.sub?'구독 중 ✓':'카드 · QR로 구독 시작'}</button><p class="mu">앱에서는 구독료만 결제합니다. 요양비는 업체에 직접 결제</p>`,{back:'07',tab:'f'}),
+'03':()=>ph('요양사 회원',`<h3>업체 코드로 로그인</h3><input class="in" value="ABC-1234" aria-label="업체 초대 코드"><p class="mu">수쿰윗 케어 · 코드 확인 후 표시</p>${lineBtn('02-1').replace('data-a="go"','data-a="go" data-r="c"')}<p class="mu" style="text-align:center;margin:12px 0 4px">또는 휴대폰 번호로 로그인</p><button class="btn o" data-a="go" data-v="02-1" data-r="c">인증 및 시작</button>`,{back:'01'}),
+'10':()=>ph('',`<h3 style="margin:0">쑤다 님 <span class="mu">수쿰윗 케어 · 11/30</span></h3><div class="rep"><b>다음 근무 13:00–17:00</b><div class="mu">어르신 2 · 수쿰윗 소이 24</div></div><div class="rep"><b>이동 안내</b> <span class="tag">현재 위치 기준</span><p style="margin:4px 0">예상 이동시간 <b>25분</b> · BTS → 도보<br><b style="color:var(--gd)">12:30까지 출발하세요</b></p><div class="mu">업체 셔틀이 있으면 셔틀 시간표 표시</div></div><h3>오늘 일정</h3><div class="row"><span>09:00–12:00 어르신 1</span><span class="tag">완료</span></div><div class="mu" style="padding:4px 0">↓ 이동 25분</div><div class="row"><span>13:00–17:00 어르신 2</span><span class="tag">${S.chk?'근무 중':S.dep?'이동 중':'예정'}</span></div><div style="display:flex;gap:8px"><button class="btn ${S.dep?'off':'o'}" data-a="dep">출발</button><button class="btn ${S.chk?'off':''}" data-a="chk">${S.chk?'체크인 완료 ✓':'도착 체크인'}</button><button class="btn o" data-a="go" data-v="06">리포트</button></div>`,{nh:1,tab:'c'}).replace('<div class="bd">','<div class="hd"><span>홈</span><span class="mu">이동 안내 협의 필요</span></div><div class="bd">'),
+'06':()=>{if(S.pub&&S.done)return ph('오늘의 돌봄 리포트',`<div style="text-align:center;padding-top:80px"><div style="font-size:44px">✅</div><h3>가족 채팅방에 게시되었습니다</h3><button class="btn" data-a="fam">가족 앱에서 보기</button></div>`,{back:'10'});const T=['식사 보조','투약 확인','산책 · 가벼운 운동','목욕 · 위생 관리'];return ph('오늘의 돌봄 리포트',`<p class="mu">자동 저장됨 17:02 · 어르신 2 · 13:00–17:00</p><h3>오늘 한 일</h3>${T.map((x,i)=>`<label class="row"><span><input type="checkbox" data-a="tk" data-v="${i}" ${S.tk?.[i]??(i<2)?'checked':''}> ${x}</span></label>`).join('')}<h3>어르신 상태</h3>${ch('cond',['좋음','보통','나쁨'],S.cond||'좋음')}<h3>특이사항</h3><textarea class="in" rows="2" placeholder="가족 · 업체 전달 사항"></textarea><h3>사진 (동의한 경우만)</h3><button class="chip" data-a="tt" data-m="시연에서는 사진 첨부를 생략합니다">+ 사진 추가</button> <span class="mu">얼굴이 나오지 않게 촬영</span>`,{back:'10',cta:`<div class="cta"><button class="btn" data-a="pub">근무 종료 및 리포트 게시</button></div>`})},
+};
+function web(){const rows=[...(S.sent?[['나(시연 가족)',cg()[0],`${S.date} ${S.time} · ${S.unit}시간`,'25분 · 가능','me']]:[]),['가족 1','쑤다','11/30 월 09:00 · 4시간','-'],['가족 2','빠리야','11/30 월 13:00 · 2시간','25분 · 가능'],['가족 3','안차나','11/30 월 15:00 · 4시간','50분 · 시간 부족']];const n=rows.length-(S.conf&&S.sent?1:0);
+const side=['대시보드','예약 요청','요양사 관리','일정 · 이동','채팅','일일 리포트','구독 관리'];
+const main=S.web=='s'?`<h2>구독 관리</h2><table><tr><th>플랜</th><th>요금</th></tr><tr><td>재가업체 SaaS</td><td>활성 고객 1명당 월 700바트</td></tr><tr><td>예시: 활성 고객 40명</td><td>월 28,000바트</td></tr></table><p class="mu">요양비는 업체가 가족에게 직접 청구합니다. 이 화면의 요금은 우리 SaaS 구독료입니다.</p>`:`<div style="display:flex;justify-content:space-between"><div><h2 style="margin:0">오늘 현황</h2><span class="mu">11/30 · 수쿰윗 케어</span></div><button class="chip on" data-a="inv">요양사 초대 코드 발급</button></div><div class="kp"><div>근무 중 요양사<b>12명</b></div><div>새 예약 요청<b>${n}건</b></div><div>답하지 않은 채팅<b>5건</b></div><div>오늘 리포트 제출<b>${S.pub?9:8}/12</b></div></div><h3>가족 예약 요청</h3><table><tr><th>가족</th><th>희망 요양사</th><th>일정</th><th>직전 근무지에서 이동</th><th>처리</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3].includes('부족')?`<span class="wr">${r[3]}</span>`:r[3]}</td><td>${r[4]?(S.conf?'<span class="tag">확정됨</span>':'<button class="chip on" data-a="conf">확정</button> <button class="chip" data-a="tt">일정 조정</button>'):'<button class="chip" data-a="tt">'+(r[3].includes('부족')?'다른 요양사 추천':'확정')+'</button>'}</td></tr>`).join('')}</table><p class="mu">확정 시 가족 채팅방에 일정·요금 안내, 요양사 앱에 근무 배정. 요금은 업체가 직접 청구.</p>`;
+return `<div class="web"><div class="wi"><div class="side"><span class="logo">Hi-Ayu</span><b>수쿰윗 케어</b><div class="mu" style="padding:0 10px 8px">관리자</div>${side.map(x=>`<div class="${(x=='대시보드'&&S.web=='d')||(x=='구독 관리'&&S.web=='s')?'on':''}" data-a="${x=='구독 관리'?'ws':x=='대시보드'?'wd':'tt'}" role="button">${x}</div>`).join('')}</div><div class="main">${main}</div></div><div class="toast" id="ts"></div></div>`}
+function nav(){$('#nav').innerHTML=NAV.map(x=>`<button class="${S.s==x[0]?'on':''}" data-a="go" data-v="${x[0]}">${x[0]} ${x[1]}</button>`).join('')}
+function draw(){const m=S.s=='11'?web():R[S.s]();$('#dev').innerHTML=m;$('#note').innerHTML=`<b>${S.s} ${NAV.find(x=>x[0]==S.s)[1]}</b><ul><li>${NOTE[S.s]}</li><li>예시 데이터 · 실제 결제·로그인 없음</li></ul>`;nav()}
+function toast(t){const e=$('#ts');if(!e)return;e.textContent=t;e.classList.add('s');clearTimeout(T);T=setTimeout(()=>e.classList.remove('s'),1600)}
+function r(){const b=document.querySelector('.bd,.web');const y=b?b.scrollTop:0,s=S._p;draw();S._p=S.s;if(s==S.s){const n=document.querySelector('.bd,.web');if(n)n.scrollTop=y}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+if(a=='ck')return;
+if(t.dataset.r)S.rol=t.dataset.r;
+if(a=='go'){if(v=='02'||v=='04')S.rol='f';if(v=='03')S.rol='c';S.s=v;r();$('.bd,.web')&&($('.bd,.web').scrollTop=0)}
+else if(a=='reset'){rs();r()}
+else if(a=='set'){S[t.dataset.k=='cond'?'cond':t.dataset.k]=t.dataset.k=='unit'?+v:v;r()}
+else if(a=='sort'){S.sort=+v;r()}
+else if(a=='pick'){S.cg=+v;S.s='05';r()}
+else if(a=='care'){S.care=S.care.includes(v)?S.care.filter(x=>x!=v):[...S.care,v];r()}
+else if(a=='send'){S.sent=1;r()}
+else if(a=='code'){S.code=1;r();toast('인증번호 발송 (시연)')}
+else if(a=='rol'){S.rol=v;r()}
+else if(a=='subs'){S.sub=1;r();toast('시연: 실제 결제는 되지 않습니다')}
+else if(a=='dep'){S.dep=1;r();toast('이동 시작')}
+else if(a=='chk'){S.chk=1;r();toast('가족에게 도착 알림을 보냈습니다')}
+else if(a=='pub'){S.pub=1;S.done=1;r()}
+else if(a=='fam'){S.done=0;S.rol='f';S.s='07';r()}
+else if(a=='conf'){S.conf=1;r();toast('가족 채팅방에 안내 · 요양사 앱에 배정')}
+else if(a=='ws'){S.web='s';r()}else if(a=='wd'){S.web='d';r()}
+else if(a=='inv'){toast('초대 코드: ABC-1234')}
+else if(a=='tt'){toast(t.dataset.m||'시연에서는 연결하지 않았습니다')}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a=='ck'){const L=['terms','priv','health','share','loc','push'];if(t.dataset.v=='all')L.forEach(k=>S.ck[k]=t.checked);else S.ck[t.dataset.v]=t.checked;r()}if(t.dataset.a=='tk'){S.tk=S.tk||[1,1,0,0].map(Boolean);S.tk[+t.dataset.v]=t.checked}});
+r();
+</script>
+
+</body></html>
